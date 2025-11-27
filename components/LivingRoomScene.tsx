@@ -11,9 +11,10 @@ interface LivingRoomSceneProps {
   tvOn: boolean;
   mediaSrc?: string;
   onTvClick?: () => void;
+  volume?: number;
 }
 
-export const LivingRoomScene: React.FC<LivingRoomSceneProps> = ({ isNight, tvOn, mediaSrc, onTvClick }) => {
+export const LivingRoomScene: React.FC<LivingRoomSceneProps> = ({ isNight, tvOn, mediaSrc, onTvClick, volume = 0.5 }) => {
   const ambientRef = useRef<THREE.AmbientLight>(null);
   const spotLightTarget = useRef<THREE.Object3D>(new THREE.Object3D());
   
@@ -133,6 +134,7 @@ export const LivingRoomScene: React.FC<LivingRoomSceneProps> = ({ isNight, tvOn,
           rotation={[0, 0, 0]} 
           src={mediaSrc}
           onTvClick={onTvClick}
+          volume={volume}
         />
       </group>
 

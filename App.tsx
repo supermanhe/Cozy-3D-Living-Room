@@ -2,11 +2,12 @@ import React, { useState, Suspense, useRef } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { LivingRoomScene } from './components/LivingRoomScene';
 import { Loader } from '@react-three/drei';
-import { Moon, Sun, Tv } from 'lucide-react';
+import { Moon, Sun, Tv, Volume2, VolumeX } from 'lucide-react';
 
 export default function App() {
   const [isNight, setIsNight] = useState(true);
   const [tvOn, setTvOn] = useState(true);
+  const [volume, setVolume] = useState(0.5);
   const [mediaSrc, setMediaSrc] = useState<string>("https://res.cloudinary.com/dnhjgceru/video/upload/v1764231161/20251127-161207_hc6swk.mp4");
   
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -26,6 +27,10 @@ export default function App() {
     fileInputRef.current?.click();
   };
 
+  const toggleVolume = () => {
+      setVolume(prev => (prev > 0 ? 0 : 1));
+  };
+
   return (
     <div className="relative w-full h-full bg-black">
       {/* Hidden File Input */}
@@ -41,7 +46,7 @@ export default function App() {
       <div className="absolute top-0 left-0 w-full z-10 p-6 flex justify-end items-start pointer-events-none">
         
         {/* Controls - Top Right */}
-        <div className="flex flex-col gap-4 pointer-events-auto">
+        <div className="flex flex-col gap-4 pointer-events-auto items-end">
           <ControlBtn 
             icon={isNight ? <Moon size={22} /> : <Sun size={22} />} 
             onClick={() => setIsNight(!isNight)}
@@ -52,6 +57,15 @@ export default function App() {
             onClick={() => setTvOn(!tvOn)}
             active={tvOn}
           />
+          
+          {/* Volume Toggle */}
+          {tvOn && (
+            <ControlBtn
+                icon={volume > 0 ? <Volume2 size={22} /> : <VolumeX size={22} />}
+                onClick={toggleVolume}
+                active={volume > 0}
+            />
+          )}
         </div>
       </div>
 
@@ -63,6 +77,7 @@ export default function App() {
             tvOn={tvOn} 
             mediaSrc={mediaSrc}
             onTvClick={triggerFileUpload}
+            volume={volume}
           />
         </Suspense>
       </Canvas>
